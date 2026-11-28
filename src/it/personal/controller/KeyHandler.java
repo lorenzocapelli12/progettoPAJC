@@ -1,4 +1,4 @@
-package it.personal;
+package it.personal.controller;
 
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;

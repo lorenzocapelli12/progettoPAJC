@@ -5,6 +5,8 @@ import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 
+import it.personal.view.GamePanel;
+
 public class Main {
 
 	private JFrame frame;

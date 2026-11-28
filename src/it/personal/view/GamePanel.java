@@ -1,4 +1,4 @@
-package it.personal;
+package it.personal.view;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -7,6 +7,8 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 
 import javax.swing.JPanel;
+
+import it.personal.model.Player;
 
 public class GamePanel extends JPanel implements Runnable {
 

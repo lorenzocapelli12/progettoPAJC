@@ -1,10 +1,12 @@
-package it.personal;
+package it.personal.model;
 
 import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.Rectangle;
 
-public class Player {
+import it.personal.view.GamePanel;
+
+public class Player extends Entity {
 	
 	GamePanel panel;
 	int playerX;
@@ -20,7 +22,7 @@ public class Player {
 		this.hitbox = new Rectangle(playerX, playerY, width, height);
 	}
 	
-	protected void draw(Graphics2D g2) {
+	public void draw(Graphics2D g2) {
 
 		g2.setColor(Color.black);
 		g2.fillRect(playerX, playerX, width, height);
