@@ -45,6 +45,7 @@ public class Main {
 		frame.setResizable(false);
 		frame.pack();
 		frame.setLocationRelativeTo(null);
+		frame.setTitle("Icy Tower");
 		
 			
 		

@@ -10,16 +10,15 @@ import javax.swing.JPanel;
 
 public class GamePanel extends JPanel implements Runnable {
 
-	double playerX = 284;
-	double playerY = 618;
-	int playerSize = 32;
+	Player player;
 	
 	public GamePanel() {
 
-		setPreferredSize(new Dimension(600, 700));
-		setBackground(new Color (50, 55, 103));
+		setPreferredSize(new Dimension(800, 600));
+		setBackground(new Color (65, 91, 133));
 		setFocusable(true);
 		this.requestFocusInWindow(true);
+		player = new Player (200, 200, this);
 	}
 
 	@Override
@@ -28,10 +27,7 @@ public class GamePanel extends JPanel implements Runnable {
 		Graphics2D g2 = (Graphics2D) g;
 		
 		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-		g2.setColor(Color.red);
-		g2.fillRect( (int) playerX, (int) playerY, (int) playerSize, (int) playerSize);
-
-		
+		player.draw(g2);
 	}
 	
 	
