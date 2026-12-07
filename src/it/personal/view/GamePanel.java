@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 
 import it.personal.model.Player;
 
-public class GamePanel extends JPanel implements Runnable {
+public class GamePanel extends JPanel {
 
 	Player player;
 	
@@ -18,9 +18,7 @@ public class GamePanel extends JPanel implements Runnable {
 
 		setPreferredSize(new Dimension(800, 600));
 		setBackground(new Color (65, 91, 133));
-		setFocusable(true);
-		this.requestFocusInWindow(true);
-		player = new Player (200, 200, this);
+		player = new Player (200, 200);
 	}
 
 	@Override
@@ -30,29 +28,6 @@ public class GamePanel extends JPanel implements Runnable {
 		
 		g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 		player.draw(g2);
-	}
-	
-	
-	@Override
-	public void run() {
-		
-		long frameDuration = 1_000_000_000 / 60; //ns
-		long initialTime = System.nanoTime();
-		
-		while(true) {
-			
-			double delta = (System.nanoTime() - initialTime) / frameDuration;
-						
-			if( delta >= 1 ) {
-				
-				//update(); //per la fisica
-				repaint();
-				delta -= 1;
-				
-			}
-			initialTime = System.nanoTime();			
-		}
-		
 	}
 
 }

@@ -15,7 +15,7 @@ public class Player extends Entity {
 	int width = 10;
 	Rectangle hitbox;
 	
-	public Player (int playerX, int playerY, GamePanel panel) {
+	public Player (int playerX, int playerY) {
 		this.playerX = playerX;
 		this.playerY = playerY;
 		this.panel = panel;
@@ -32,6 +32,11 @@ public class Player extends Entity {
 		
 		
 		//spostare hitbox
+	}
+	
+	private Commands commands = Commands.immobile;
+	public void applyCommands(Commands commands) {
+		this.commands = commands;
 	}
 
 }

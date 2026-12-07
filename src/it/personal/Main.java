@@ -5,6 +5,9 @@ import java.awt.EventQueue;
 
 import javax.swing.JFrame;
 
+import it.personal.controller.Controller;
+import it.personal.controller.LocalController;
+import it.personal.model.World;
 import it.personal.view.GamePanel;
 
 public class Main {
@@ -20,9 +23,7 @@ public class Main {
 			public void run() {
 				try {
 					Main window = new Main();
-					window.frame.setVisible(true);
-					new Thread(window.pnl).start();
-					
+					window.frame.setVisible(true);					
 					
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -30,8 +31,12 @@ public class Main {
 			}
 		});
 	}
+	
+	World world;
+	Controller controller;
 
 	public Main() {
+		//world = new World(40,25);
 		initialize();
 	}
 
@@ -39,7 +44,9 @@ public class Main {
 	 * Initialize the contents of the frame.
 	 */
 	private void initialize() {
+		
 		frame = new JFrame();
+		
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		
 		pnl = new GamePanel();
@@ -47,8 +54,9 @@ public class Main {
 		frame.setResizable(false);
 		frame.pack();
 		frame.setLocationRelativeTo(null);
-		frame.setTitle("Icy Tower");
+		frame.setTitle("//");
 		
+		//controller = new LocalController (world, pnl);
 			
 		
 	}
